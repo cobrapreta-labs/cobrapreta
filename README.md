@@ -37,34 +37,9 @@ Instead of crashing connections or relying on external cloud services, CobraPret
 
 ## Architecture & Request Flow
 
-```mermaid
-flowchart TD
-    Client["Incoming HTTP/HTTPS Traffic (:8080)"] --> Policy["Route Policy & Shadow Posture Check<br/>Default: shadow (Arena: enforce)"]
-    Policy -->|"allowlist / bypass"| Tardigrade["Tardigrade Hardened Reverse Proxy<br/>sync.Pool BufferPool + 100ms Flush + EOF Accounting"]
-    Policy -->|"inspect"| Ratel["1. Ratel (Honey Badger)<br/>Bounded LRU Velocity Guard & Stateless SHA-256 PoW"]
-    Ratel -->|"Burst Exceeded (enforce)"| PoW["HTTP 429 SHA-256 Puzzle<br/>Per-Request Local Write Deadline"]
-    Ratel -->|"Velocity Normal / PoW Cleared"| Pheromone["CGNAT-Safe Dual-Key Pheromone + Indexed Immune<br/>sync.Pool 128KB Rewind + 3-Session Host Escalation"]
-
-    Pheromone -->|"Malformed / Reset <=128KB"| BadStream["HTTP 400 / 408 Early Abort<br/>Prevents Partial Stream Forwarding"]
-    Pheromone -->|"Clean or Shadow Mode"| Tardigrade
-    Tardigrade --> Upstream["Protected Origin Application<br/>HeadersReceived / Completed (EOF) / Aborted / Errors"]
-
-    Pheromone -->|"Hostile Session (enforce)"| Illusion["HTTP 200 OK Illusion Universe<br/>Zero Static Wire Identifiers"]
-
-    Illusion -->|"SQL Injection"| Cobra["Cobra Preta Venom<br/>Decoy Rows + Argon2id Hashes + HMAC Stego Keys"]
-    Illusion -->|"Directory / Backup Crawl"| Funnel["Funnel-Web Spider<br/>HMAC-SHA256 Fractal Labyrinth + Semaphore-Capped Tarpit"]
-    Illusion -->|"API / Causal Chain / GraphQL"| Octopus["Mimic Octopus Local-First Brain + Persona Bandit<br/>Procedural Default -> Opt-In Local Ollama -> Opt-In Redacted Gemini"]
-
-    Illusion -.->|"Host Score >= 85"| Immune["Observe-First Adaptive Immune Memory<br/>Trigram Index + 24h TTL + Disjoint Corpora + Synced .bak State"]
-    Immune -.->|"Enforce Opt-In"| Pheromone
-
-    Canary["Anti-Ransomware Canary Watcher<br/>Decoy Honeyfile SHA-256 Tripwire"] -->|"Bounded SSE (<= 32)"| Studio["CobraPreta Telemetry Studio (127.0.0.1:9090)<br/>60fps WebGL Serpent + Inter & JetBrains Mono SOC Workspace"]
-    Ratel -.-> Studio
-    Pheromone -.-> Studio
-    Cobra -.-> Studio
-    Funnel -.-> Studio
-    Octopus -.-> Studio
-```
+<p align="center">
+  <img src="docs/assets/architecture-overview.png" alt="CobraPreta System Overview: Route policy, Ratel and Pheromone inspection, Tardigrade origin proxy, enforced local response boundary, observe-first Immune memory, and local Telemetry Studio" width="100%">
+</p>
 
 ---
 

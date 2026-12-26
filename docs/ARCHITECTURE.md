@@ -24,7 +24,13 @@ Deep technical manual for **CobraPreta v0.1.0-beta.1** (*Experimental Inline Def
 
 ---
 
-## 2. Operational Semantics & Evaluation Guidelines
+## 2. Operational Semantics, Request Lifecycle & Governance
+
+### 2.1 Inspected Request Lifecycle
+
+<p align="center">
+  <img src="assets/architecture-lifecycle.png" alt="CobraPreta Request Lifecycle: Route policy allowlist forwarding, Ratel HTTP 429 rate challenge, 128 KB body inspection HTTP 400/408 guard, Pheromone classification, local deception response, and Tardigrade origin forwarding" width="100%">
+</p>
 
 1. **Default `Shadow Mode` & Shared-NAT / CGNAT Topology**:
    - CobraPreta boots in `PROXY_MODE=shadow` and `IMMUNE_MODE=observe` by default so operators can inspect `[SHADOW]` events and `egress_policy` in `/api/snapshot` without affecting live sessions.
@@ -35,6 +41,13 @@ Deep technical manual for **CobraPreta v0.1.0-beta.1** (*Experimental Inline Def
 3. **`128 KB` Request Body Inspection Window & Streaming Integrity**:
    - Bodyless requests (`GET`, `HEAD`, `OPTIONS`, or `ContentLength == 0`) skip body buffer allocation completely.
    - For requests carrying bodies, CobraPreta **detects malformed or interrupted request bodies within the configured 128 KB inspection window while preserving streaming semantics for larger uploads** via thread-safe, deadlock-free `sync.Pool` rewind buffers (`CP-008`, `CP-016`).
+
+### 2.2 Observability & Adaptive Rule Governance
+
+<p align="center">
+  <img src="assets/architecture-governance.png" alt="CobraPreta Observability and Governance: Telemetry hub EOF/abort tracking and bounded SSE stream to Local Studio 127.0.0.1:9090 alongside observe-first adaptive memory, corpus validation, 24-hour rule lifetime, revocation, and signed backup persistence" width="100%">
+</p>
+
 4. **Stream-Safe Timeouts & Exact `UpstreamCompleted` Semantics**:
    - Global `http.Server.WriteTimeout` defaults to `0` (`write_timeout_ms: 0`) so legitimate long-lived upstream SSE streams, WebSocket upgrades, and large file downloads are not severed after 30 seconds, while bounded local PoW, tarpit, and decoy responses apply per-request deadlines via `http.ResponseController.SetWriteDeadline` (`CP-014`).
    - **`UpstreamCompleted` measures upstream origin response bodies read to `io.EOF` by the proxy** (noting downstream client TCP reception depends on final socket flush). Early client disconnects increment `ClientAborted`, and mid-stream origin drops increment `UpstreamErrors` (`CP-010`).
@@ -138,7 +151,7 @@ cobrapreta/
 ├── DESIGN.md                        # Centralized CSS design tokens, SOC typography & 3-layer serpent hero spec
 ├── docs/
 │   ├── ARCHITECTURE.md              # Deep package manual, operational notes, benchmarks & build reference
-│   └── assets/                      # Self-contained SVG banner & live Arena demo GIF
+│   └── assets/                      # SVG banner, high-contrast architecture PNGs & live Arena demo GIF
 ├── cmd/cobrapreta/main.go           # Hardened CLI entrypoint (v0.1.0-beta.1), TLS/Fleet/SIEM/Immune bootstrap
 ├── configs/cobrapreta.example.yaml  # Documented YAML (shadow/observe defaults, write_timeout_ms: 0, zero egress)
 ├── .env.example                     # PROXY_MODE=shadow, IMMUNE_MODE=observe, ALLOW_EXTERNAL_AI=false, OLLAMA_ENABLED=false
