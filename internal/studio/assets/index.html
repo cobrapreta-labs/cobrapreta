@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CobraPreta: Sao Tome &amp; Principe Active Cyber-Deception Studio (Naja peroescobari)</title>
+  <link rel="preload" href="/fonts/PlusJakartaSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/PlusJakartaSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/InterTight-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/Inter-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/JetBrainsMono-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/studio.css">
+</head>
+<body data-stage="serpent">
+  <!-- REUSABLE OFFICIAL FLAG OF SAO TOME AND PRINCIPE SYMBOL (EXACT 1:2 RATIO) -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <symbol id="official-stp-flag" viewBox="0 0 240 120">
+        <rect x="0" y="0" width="240" height="120" fill="#12AD2B"/>
+        <rect x="0" y="30" width="240" height="60" fill="#FFCE00"/>
+        <polygon points="0,0 60,60 0,120" fill="#D21034"/>
+        <polygon points="120.0,41.0 124.27,54.13 138.07,54.13 126.90,62.24 131.17,75.37 120.0,67.26 108.83,75.37 113.10,62.24 101.93,54.13 115.73,54.13" fill="#050507"/>
+        <polygon points="180.0,41.0 184.27,54.13 198.07,54.13 186.90,62.24 191.17,75.37 180.0,67.26 168.83,75.37 173.10,62.24 161.93,54.13 175.73,54.13" fill="#050507"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <svg class="stp-flag-icon" width="20" height="10" role="img" aria-label="Official Flag of Sao Tome and Principe">
+          <use href="#official-stp-flag"/>
+        </svg>
+        <span class="brand-name">CobraPreta</span>
+      </div>
+
+      <div class="topbar-telemetry" aria-label="Live engine status">
+        <span class="top-posture-pill" id="top-posture-chip" data-tone="emerald">
+          <span class="status-dot" id="top-posture-dot" aria-hidden="true"></span>
+          <span id="top-posture-text">Shield nominal</span>
+        </span>
+        <span class="tele-sep" aria-hidden="true"></span>
+        <span class="top-conn-wrap">
+          <span class="live-dot" id="conn-dot" aria-hidden="true"></span>
+          <span class="tele-inline" id="conn-label">Connecting</span>
+        </span>
+        <span class="tele-sep" aria-hidden="true"></span>
+        <span class="tele-inline" id="fleet-status-text" title="Private local console (127.0.0.1)">Local console</span>
+        <span class="tele-sep" aria-hidden="true"></span>
+        <span class="tele-mono tabular" id="top-rps">0.0 req/s</span>
+      </div>
+
+      <nav class="topbar-stage-switch" role="tablist" aria-label="Workspace view">
+        <button type="button" class="stage-btn is-active" id="stage-serpent-btn" data-target-stage="serpent" role="tab" aria-selected="true">
+          Overview
+        </button>
+        <button type="button" class="stage-btn" id="stage-deck-btn" data-target-stage="deck" role="tab" aria-selected="false">
+          Telemetry
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- STAGE 1: WILDLIFE STUDIO PORTRAIT 2.5D WEBGL COBRA HERO -->
+  <section class="serpent-hero" id="serpent-hero" aria-label="Interactive 2.5D CobraPreta Naja peroescobari Threat Posture Stage">
+    <div class="hero-atmosphere" aria-hidden="true"></div>
+    <div class="hero-halo" id="hero-halo" aria-hidden="true"></div>
+    <div class="hero-rim-veil" aria-hidden="true"></div>
+    <div class="hero-pulse-ring" id="hero-pulse-ring" aria-hidden="true"></div>
+    <div class="hero-ground-shadow" aria-hidden="true"></div>
+    <div class="hero-bottom-vignette" aria-hidden="true"></div>
+
+    <!-- Shared 16:10 Stage Box keeps pure #FFFFFF COBRAPRETA unbroken above the hood across 4K, laptop, tablet, and mobile -->
+    <div class="serpent-stage-box" id="serpent-stage-box">
+      <div class="hero-wordmark-wrap" id="hero-wordmark-wrap" aria-hidden="true">
+        <span class="hero-wordmark">COBRAPRETA</span>
+      </div>
+
+      <div class="hero-webgl-stage">
+        <canvas id="serpent-webgl" aria-label="2.5D depth-displaced Sao Tome black cobra Naja peroescobari with live threat-reactive eyes"></canvas>
+        <canvas id="serpent-tongue" aria-hidden="true"></canvas>
+      </div>
+    </div>
+
+    <div class="hero-rail">
+      <div class="orb-selector" role="group" aria-label="Threat posture iris indicator">
+        <div class="jewel-dots">
+          <button type="button" class="jewel-orb orb-emerald is-current" data-posture="emerald" aria-label="Nominal emerald posture" title="Nominal posture (Emerald)"></button>
+          <button type="button" class="jewel-orb orb-gold" data-posture="gold" aria-label="Elevated gold posture" title="Elevated PoW and recon posture (Gold)"></button>
+          <button type="button" class="jewel-orb orb-crimson" data-posture="crimson" aria-label="Active deception crimson posture" title="Active deception posture (Crimson)"></button>
+        </div>
+        <button type="button" class="live-sync-link is-synced" id="orb-live-sync">Live posture</button>
+      </div>
+
+      <button type="button" class="enter-deck-btn" id="enter-deck-btn">
+        <span>Scroll to Telemetry</span>
+        <svg class="scroll-chevron" width="14" height="8" viewBox="0 0 14 8" fill="none" aria-hidden="true">
+          <path d="M1.5 1.5L7 6.5L12.5 1.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <div class="hero-heritage-badge">
+        <svg class="stp-flag-icon" width="18" height="9" role="img" aria-label="Official Flag of Sao Tome and Principe">
+          <use href="#official-stp-flag"/>
+        </svg>
+        <span>S&atilde;o Tom&eacute; &amp; Pr&iacute;ncipe</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 2: SOC OPERATIONAL TELEMETRY WORKSPACE -->
+  <main class="command-workspace" id="command-deck">
+    <div class="workspace-header">
+      <div>
+        <h1 class="app-heading">Deception Telemetry</h1>
+        <p class="app-subheading">Live local reverse-proxy defense telemetry and asymmetric cost console</p>
+      </div>
+      <div class="workspace-meta">
+        <span class="scope-tag">127.0.0.1 local console</span>
+        <span class="scope-tag mono tabular" id="workspace-mode-tag">mode: active</span>
+      </div>
+    </div>
+
+    <div class="deck-shell">
+      <!-- COMPACT 3-TIER AI ENGINE & ADAPTIVE IMMUNE STATUS STRIP -->
+      <section class="brain-immune-bar" aria-label="3-Tier AI Deception Brain and Adaptive Immune Self-Learning Status">
+        <div class="brain-tiers">
+          <span class="bar-group-label">Deception Engine</span>
+          <span class="tier-pill" id="tier-pill-gemini" data-state="ready">
+            <i class="tier-dot" aria-hidden="true"></i>
+            <span id="tier-text-gemini">Gemini 2.5 Flash (Ready via .env)</span>
+          </span>
+          <span class="tier-pill" id="tier-pill-ollama" data-state="standby">
+            <i class="tier-dot" aria-hidden="true"></i>
+            <span id="tier-text-ollama">Ollama Local (Standby)</span>
+          </span>
+          <span class="tier-pill" id="tier-pill-immune" data-state="active">
+            <i class="tier-dot" aria-hidden="true"></i>
+            <span id="tier-text-immune">Procedural + Adaptive Immune (Active)</span>
+          </span>
+        </div>
+
+        <div class="immune-stats">
+          <span class="immune-metric">Antibodies <strong class="mono tabular" id="m-antibodies">0</strong></span>
+          <span class="immune-sep" aria-hidden="true"></span>
+          <span class="immune-metric">Quarantined <strong class="mono tabular" id="m-quarantined">0</strong></span>
+          <span class="immune-sep" aria-hidden="true"></span>
+          <span class="immune-metric">Poison blocked <strong class="mono tabular" id="m-poison-blocked">0</strong></span>
+          <span class="immune-sep" aria-hidden="true"></span>
+          <span class="immune-metric">Top persona <strong class="mono" id="m-top-persona">python_werkzeug_debug</strong></span>
+        </div>
+      </section>
+
+      <!-- ROW 1: TRAFFIC BIFURCATION CHART & ACTIVE TARPIT SINKHOLE -->
+      <section class="primary-grid" aria-label="Live traffic bifurcation and active tarpit sinkhole">
+        <article class="panel-cell streamgraph-cell">
+          <div class="cell-header">
+            <div>
+              <h2 class="section-title">Traffic bifurcation</h2>
+              <p class="cell-subtitle">Rolling 60-second sampled throughput in requests per second</p>
+            </div>
+            <div class="chart-header-controls">
+              <div class="stream-legend">
+                <span class="legend-stat">
+                  <i class="status-dot dot-healthy" aria-hidden="true"></i>
+                  <span>Clean origin</span>
+                  <strong class="mono tabular" id="m-clean-passes">0</strong>
+                </span>
+                <span class="legend-stat">
+                  <i class="status-dot dot-critical" aria-hidden="true"></i>
+                  <span>Intercepted</span>
+                  <strong class="mono tabular" id="m-intercepted-count">0</strong>
+                </span>
+              </div>
+              <div class="scale-switch" role="group" aria-label="Vertical axis scale">
+                <button type="button" class="scale-btn is-active" id="scale-linear-btn" data-scale="linear" aria-pressed="true">Linear</button>
+                <button type="button" class="scale-btn" id="scale-sqrt-btn" data-scale="sqrt" aria-pressed="false" title="Square-root scale helps compare low-volume series alongside isolated burst peaks">Sqrt</button>
+              </div>
+            </div>
+          </div>
+          <div class="streamgraph-stage" id="streamgraph-stage">
+            <canvas id="streamgraph-canvas" height="248" tabindex="0" aria-label="Traffic bifurcation time-series chart. Use left and right arrow keys or hover to inspect exact sampled buckets."></canvas>
+            <div class="chart-tooltip" id="chart-tooltip" hidden role="status" aria-live="polite"></div>
+          </div>
+        </article>
+
+        <article class="panel-cell sinkhole-cell">
+          <div class="cell-header">
+            <div>
+              <h2 class="section-title">Active tarpit sinkhole</h2>
+              <p class="cell-subtitle">Progressive contention &amp; isolated hosts</p>
+            </div>
+            <span class="quiet-meta mono tabular" id="sinkhole-nodes-badge">0 fractal nodes</span>
+          </div>
+
+          <div class="sinkhole-body">
+            <div class="gauge-wrap">
+              <svg class="orbital-gauge" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="gauge-track" cx="60" cy="60" r="49"/>
+                <circle class="gauge-arc" id="sinkhole-arc" cx="60" cy="60" r="49" stroke-dasharray="307.88" stroke-dashoffset="307.88"/>
+              </svg>
+              <div class="gauge-center">
+                <strong class="tabular" id="gauge-active-val">0</strong>
+                <span>trapped</span>
+              </div>
+            </div>
+
+            <div class="peer-list" id="peer-list" aria-live="polite">
+              <div class="peer-empty">No hosts currently held in contention</div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ROW 2: OPERATIONAL 4-COLUMN KPI STRIP -->
+      <section class="kpi-grid" aria-label="Key asymmetric defense metrics">
+        <article class="kpi-cell" id="kpi-trapped">
+          <div class="kpi-head">
+            <span class="kpi-title">Diverted attackers</span>
+            <svg class="kpi-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 2L13 4.2V7.8C13 11 10.9 13.4 8 14.3C5.1 13.4 3 11 3 7.8V4.2L8 2Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-number tabular" id="m-active-trapped">0</span>
+            <span class="kpi-unit">hosts</span>
+          </div>
+          <div class="kpi-foot"><strong class="mono tabular" id="m-total-trapped">0</strong> dual-key host &amp; session traps</div>
+          <svg class="kpi-spark is-empty" id="kpi-spark-trap" viewBox="0 0 220 26" preserveAspectRatio="none" aria-hidden="true">
+            <path class="sp-area-critical" id="sp-trap-area" d=""/>
+            <path class="sp-line-critical" id="sp-trap-line" d=""/>
+          </svg>
+        </article>
+
+        <article class="kpi-cell" id="kpi-time">
+          <div class="kpi-head">
+            <span class="kpi-title">Attacker time sink</span>
+            <svg class="kpi-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="5.75" stroke="currentColor" stroke-width="1.35"/>
+              <path d="M8 4.8V8.2L10.4 9.6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-number tabular" id="m-time-seconds">0.00</span>
+            <span class="kpi-unit">sec</span>
+          </div>
+          <div class="kpi-foot"><strong class="mono tabular" id="m-time-hours">0.0000 hrs</strong> progressive tarpit delay</div>
+          <svg class="kpi-spark is-empty" id="kpi-spark-time" viewBox="0 0 220 26" preserveAspectRatio="none" aria-hidden="true">
+            <path class="sp-area-neutral" id="sp-time-area" d=""/>
+            <path class="sp-line-neutral" id="sp-time-line" d=""/>
+          </svg>
+        </article>
+
+        <article class="kpi-cell" id="kpi-pow">
+          <div class="kpi-head">
+            <span class="kpi-title">Forced client PoW</span>
+            <svg class="kpi-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="4.25" y="4.25" width="7.5" height="7.5" rx="1.2" stroke="currentColor" stroke-width="1.35"/>
+              <path d="M6.5 2V4.2M9.5 2V4.2M6.5 11.8V14M9.5 11.8V14M2 6.5H4.2M2 9.5H4.2M11.8 6.5H14M11.8 9.5H14" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-number tabular" id="m-pow-hashes">0</span>
+            <span class="kpi-unit">hashes</span>
+          </div>
+          <div class="kpi-foot"><strong class="mono tabular" id="m-pow-issued">0</strong> issued, <strong class="mono tabular" id="m-pow-solved">0</strong> solved</div>
+          <svg class="kpi-spark is-empty" id="kpi-spark-pow" viewBox="0 0 220 26" preserveAspectRatio="none" aria-hidden="true">
+            <path class="sp-area-warning" id="sp-pow-area" d=""/>
+            <path class="sp-line-warning" id="sp-pow-line" d=""/>
+          </svg>
+        </article>
+
+        <article class="kpi-cell" id="kpi-venom">
+          <div class="kpi-head">
+            <span class="kpi-title">Decoys &amp; honeyfiles</span>
+            <svg class="kpi-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <ellipse cx="8" cy="4.25" rx="4.75" ry="1.85" stroke="currentColor" stroke-width="1.35"/>
+              <path d="M3.25 4.25V8C3.25 9.02 5.38 9.85 8 9.85C10.62 9.85 12.75 9.02 12.75 8V4.25" stroke="currentColor" stroke-width="1.35"/>
+              <path d="M3.25 8V11.75C3.25 12.77 5.38 13.6 8 13.6C10.62 13.6 12.75 12.77 12.75 11.75V8" stroke="currentColor" stroke-width="1.35"/>
+            </svg>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-number tabular" id="m-argon-fed">0</span>
+            <span class="kpi-unit">rows</span>
+          </div>
+          <div class="kpi-foot">Argon2id decoys, <strong class="mono tabular" id="m-canary-alerts">0</strong> honeyfile alerts</div>
+          <svg class="kpi-spark is-empty" id="kpi-spark-venom" viewBox="0 0 220 26" preserveAspectRatio="none" aria-hidden="true">
+            <path class="sp-area-healthy" id="sp-venom-area" d=""/>
+            <path class="sp-line-healthy" id="sp-venom-line" d=""/>
+          </svg>
+        </article>
+      </section>
+
+      <!-- ROW 3: OPERATIONAL INTERCEPTION EVENT LEDGER -->
+      <section class="ledger-section" aria-label="Live interception telemetry ledger">
+        <div class="ledger-toolbar">
+          <div class="toolbar-left">
+            <h2 class="section-title">Interception ledger</h2>
+            <div class="underline-tabs" id="segmented-filter" role="tablist" aria-label="Filter interceptions">
+              <span class="tab-underline" id="sliding-pill" aria-hidden="true"></span>
+              <button type="button" class="tab-btn is-active" data-module="all" role="tab" aria-selected="true">All</button>
+              <button type="button" class="tab-btn" data-module="pheromone" role="tab" aria-selected="false">Pheromone</button>
+              <button type="button" class="tab-btn" data-module="cobrapreta" role="tab" aria-selected="false">Venom</button>
+              <button type="button" class="tab-btn" data-module="octopus" role="tab" aria-selected="false">Causal &amp; AI</button>
+              <button type="button" class="tab-btn" data-module="funnelweb" role="tab" aria-selected="false">Labyrinth</button>
+              <button type="button" class="tab-btn" data-module="ratel" role="tab" aria-selected="false">PoW Gate</button>
+              <button type="button" class="tab-btn" data-module="cobrapreta_canary" role="tab" aria-selected="false">Honeyfiles</button>
+            </div>
+          </div>
+
+          <div class="toolbar-right">
+            <div class="search-field">
+              <svg class="search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="7.2" cy="7.2" r="4.8" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M10.9 10.9L14 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+              <label class="sr-only" for="search-input">Filter by IP, classification, or fingerprint</label>
+              <input
+                id="search-input"
+                class="clean-input"
+                type="search"
+                placeholder="Filter IP, threat, session..."
+                autocomplete="off"
+              >
+            </div>
+            <button type="button" class="clean-btn" id="pause-btn" aria-pressed="false">Pause</button>
+            <button type="button" class="clean-btn" id="clear-btn">Clear</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="interception-table">
+            <thead>
+              <tr>
+                <th scope="col" class="col-time">Time (UTC)</th>
+                <th scope="col" class="col-sev">Severity</th>
+                <th scope="col" class="col-threat">Threat classification</th>
+                <th scope="col" class="col-ip">Source IP</th>
+                <th scope="col" class="col-resp">Deception response</th>
+                <th scope="col" class="col-sink align-right">Time sink</th>
+              </tr>
+            </thead>
+            <tbody id="event-tbody">
+              <tr class="empty-row">
+                <td colspan="6">
+                  <div class="empty-box">
+                    <p class="empty-title">Standing guard in silence</p>
+                    <p class="empty-desc">Run <code class="inline-code">scripts/arena_barrage.sh</code> against <code class="inline-code">127.0.0.1:8080</code> to inspect live interceptions.</p>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="deck-footer">
+      <div class="footer-left">
+        <svg class="stp-flag-icon" width="18" height="9" aria-hidden="true">
+          <use href="#official-stp-flag"/>
+        </svg>
+        <span>CobraPreta-Labs, S&atilde;o Tom&eacute; &amp; Pr&iacute;ncipe</span>
+        <span class="tele-dot-sep" aria-hidden="true">&middot;</span>
+        <span id="header-brain-mode">Procedural Native</span>
+        <span class="tele-dot-sep" aria-hidden="true">&middot;</span>
+        <span class="mono tabular" id="uptime-readout">Uptime 0s</span>
+      </div>
+      <span class="mono tabular" id="footer-brain-stats">Gemini 0, Ollama 0, Procedural 0, Cache 0</span>
+    </footer>
+  </main>
+
+  <!-- STICKY-HEADER OPERATIONAL FORENSIC DRAWER & SAFE DOM JSON VIEWER -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="forensic-drawer" id="forensic-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-head">
+      <div class="drawer-head-main">
+        <div class="drawer-scope-row">
+          <span class="mono tabular drawer-event-id" id="f-event-id">Event #0</span>
+          <span class="sev-badge sev-badge-neutral" id="f-severity-badge">
+            <i class="sev-dot" aria-hidden="true"></i>
+            <span id="f-severity-text">INFO</span>
+          </span>
+          <span class="drawer-scope-note">Local console (127.0.0.1)</span>
+        </div>
+        <h2 class="drawer-title" id="drawer-title">Forensic inspection</h2>
+      </div>
+      <button type="button" class="clean-btn" id="drawer-close">Close</button>
+    </div>
+
+    <div class="drawer-content">
+      <section class="forensic-section">
+        <div class="f-sec-head">
+          <h3>Source &amp; target</h3>
+          <span class="quiet-meta mono tabular" id="f-time">-</span>
+        </div>
+        <div class="f-grid">
+          <div class="meta-cell">
+            <span class="f-label">Source IP (spoof-checked)</span>
+            <strong class="mono tabular" id="f-ip">-</strong>
+          </div>
+          <div class="meta-cell">
+            <span class="f-label">Session fingerprint</span>
+            <strong class="mono tabular" id="f-fp">-</strong>
+          </div>
+          <div class="meta-cell f-span-2">
+            <span class="f-label">Observed target</span>
+            <strong class="mono" id="f-target">-</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="forensic-section">
+        <div class="f-sec-head">
+          <h3>Anti-evasion normalization</h3>
+          <span class="meta-chip" id="f-obf-badge">Direct wire</span>
+        </div>
+        <div class="payload-compare">
+          <div class="payload-block is-raw" id="f-raw-block">
+            <div class="payload-block-head">
+              <span class="f-label">Wire payload (raw)</span>
+              <span class="payload-tag" id="f-raw-tag">Observed input</span>
+            </div>
+            <pre class="payload-pre" id="f-raw">-</pre>
+          </div>
+          <div class="payload-block is-canonical">
+            <div class="payload-block-head">
+              <span class="f-label">Normalized canonical form (3-pass)</span>
+              <span class="payload-tag payload-tag-healthy">Canonical</span>
+            </div>
+            <pre class="payload-pre" id="f-canonical">-</pre>
+          </div>
+          <div class="transform-list" id="f-transforms"></div>
+        </div>
+      </section>
+
+      <section class="forensic-section">
+        <div class="f-sec-head">
+          <h3>Deception &amp; synthetic bait status</h3>
+          <span class="meta-chip" id="f-stego-badge">Zero wire markers</span>
+        </div>
+        <div class="f-grid">
+          <div class="meta-cell">
+            <span class="f-label">Defense layer</span>
+            <strong id="f-module">-</strong>
+          </div>
+          <div class="meta-cell">
+            <span class="f-label">Classification</span>
+            <strong class="mono tabular" id="f-vector">-</strong>
+          </div>
+          <div class="meta-cell">
+            <span class="f-label">Mimic persona</span>
+            <strong class="mono" id="f-persona">-</strong>
+          </div>
+          <div class="meta-cell">
+            <span class="f-label">Synthesizer tier</span>
+            <strong id="f-tier">-</strong>
+          </div>
+        </div>
+        <div class="stego-box" id="f-stego-box">
+          <div class="stego-head">
+            <span class="f-label">Fake bait key fed to attacker (synthetic trap, not a real secret)</span>
+            <button type="button" class="reveal-bait-btn" id="reveal-bait-btn" hidden>Reveal bait</button>
+          </div>
+          <pre class="payload-pre" id="f-stego-token">No synthetic bait key emitted on this event</pre>
+        </div>
+        <p class="f-summary" id="f-detail">-</p>
+      </section>
+
+      <section class="forensic-section">
+        <div class="f-sec-head">
+          <h3>Asymmetric cost inflicted</h3>
+        </div>
+        <div class="f-grid">
+          <div class="cost-cell">
+            <span class="f-label">Contention delay</span>
+            <strong class="mono tabular" id="f-cost-ms">+0 ms</strong>
+          </div>
+          <div class="cost-cell">
+            <span class="f-label">Cryptographic burden</span>
+            <strong class="mono tabular" id="f-cost-crypto">Host isolated</strong>
+          </div>
+        </div>
+      </section>
+
+      <details class="raw-json-disclosure" id="raw-json-disclosure">
+        <summary>
+          <span>Inspect raw JSON telemetry frame</span>
+          <span class="summary-hint mono">JSON</span>
+        </summary>
+        <div class="json-viewer-shell">
+          <div class="json-toolbar">
+            <span class="json-meta mono" id="f-json-meta">0 lines</span>
+            <div class="json-toolbar-actions">
+              <button type="button" class="json-tool-btn is-active" id="json-wrap-btn" aria-pressed="true">Wrap lines</button>
+              <button type="button" class="json-tool-btn" id="json-collapse-btn">Collapse nested</button>
+            </div>
+          </div>
+          <div class="json-code-view is-wrapped" id="f-json" role="region" aria-label="Raw JSON telemetry frame"></div>
+        </div>
+      </details>
+    </div>
+  </aside>
+
+  <script src="/studio.js"></script>
+</body>
+</html>

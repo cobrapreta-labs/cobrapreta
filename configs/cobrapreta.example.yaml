@@ -1,0 +1,111 @@
+# CobraPreta (Naja peroescobari) Configuration
+# Sao Tome and Principe Active Cyber-Deception & Asymmetric Cost Defense Engine
+# Organization: CobraPreta-Labs
+
+server:
+  listen_addr: ":8080"
+  upstream_url: "http://localhost:3000"
+  read_header_timeout_ms: 5000
+  read_timeout_ms: 15000
+  # Keep write_timeout_ms: 0 globally so legitimate long-lived SSE, WebSocket, and large download streams
+  # are not severed; bounded local decoy and PoW responses enforce per-request deadlines automatically.
+  write_timeout_ms: 0
+  idle_timeout_ms: 60000
+  max_header_bytes: 65536
+  # Spoofed X-Forwarded-For / X-Real-IP headers are ignored by default.
+  # Only forwarders listed in trusted_proxies (IPs or CIDRs) may supply client IP headers.
+  trust_x_forwarded_for: false
+  trusted_proxies: []
+  # Optional DNS Rebinding & Host header whitelist (e.g. ["app.example.com", "*.app.example.com"])
+  allowed_hosts: []
+  # Reject unsolicited WebSocket / h2c upgrade tunneling unless explicitly enabled for upstream WS apps
+  allow_websockets: false
+  # Conservative first-deployment posture: "shadow" (audit-only evaluation, zero traffic diversion) or "enforce" (active diversion)
+  proxy_mode: "shadow"
+  # Optional per-route overrides ("allowlist", "bypass_inspection", "shadow_only", "enforce")
+  route_policies:
+    - prefix: "/healthz"
+      mode: "allowlist"
+  tls_cert_file: ""
+  tls_key_file: ""
+  tls_ephemeral: false
+
+studio:
+  enabled: true
+  listen_addr: "127.0.0.1:9090"
+  auth_token: ""
+  allow_remote: false
+
+pheromone:
+  trap_threshold: 50
+  session_ttl_minutes: 60
+  max_tracked_sessions: 65536
+  robots_bait_enabled: true
+  honey_cookie_enabled: true
+  # Shared-IP / CGNAT safety: require >= 3 distinct hostile session fingerprints within 120s before escalating to host-wide trap
+  host_escalation_distinct_sessions: 3
+  host_escalation_window_seconds: 120
+
+ratel:
+  enabled: true
+  window_seconds: 10
+  per_client_burst: 25
+  global_burst: 300
+  pow_difficulty_bits: 18
+  cookie_ttl_minutes: 30
+  max_tracked_clients: 65536
+
+funnelweb:
+  max_concurrent_tarpits: 64
+  max_per_fingerprint_tarpits: 4
+  chunk_delay_ms: 180
+  jitter_ms: 120
+  max_stream_chunks: 10
+  links_per_node: 6
+
+cobrapreta:
+  argon2_time: 2
+  argon2_memory_kb: 19456
+  argon2_threads: 2
+  rows_per_dump: 5
+  canary_enabled: true
+  canary_dir: "./.canary_trap"
+  canary_poll_ms: 1500
+  canary_webhook_url: ""
+  lockdown_on_canary: false
+
+octopus:
+  # Default offline / zero-egress posture: external cloud AI calls stay disabled even if GEMINI_API_KEY is set
+  allow_external_ai: false
+  gemini_model: "gemini-2.5-flash"
+  gemini_timeout_ms: 2500
+  gemini_rpm_limit: 12
+  ollama_url: "http://localhost:11434/api/generate"
+  ollama_model: "gemma2:2b"
+  ollama_timeout_ms: 2000
+  ollama_enabled: false
+  cache_size: 256
+
+immune:
+  # Safe observe-first governance ("observe" logs candidate antibody hits without blocking; "enforce" diverts matching traffic)
+  mode: "observe"
+  ttl_hours: 24
+  min_distinct_sources: 2
+  # Optional transactional HMAC-SHA256 signed state file (with automatic .bak recovery)
+  state_file: ""
+
+fleet:
+  enabled: false
+  node_id: ""
+  shared_secret: ""
+  peers: []
+  min_share_score: 85
+  replay_window_sec: 60
+
+alerts:
+  enabled: false
+  webhook_url: ""
+  # Supported SIEM formats: "json", "slack", "cef" (Wazuh / Splunk / Sentinel)
+  format: "json"
+  min_severity: "critical"
+  queue_size: 256

@@ -1,0 +1,41 @@
+name: CobraPreta CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    tags:
+      - "v*"
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-benchmark:
+    name: Go 1.23 Vet, Race Suite, Benchmarks & OPSEC Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go 1.23
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+          cache: true
+
+      - name: Run OPSEC and binary asset metadata audit
+        run: bash ./scripts/opsec_audit.sh
+
+      - name: Run static analysis (go vet)
+        run: go vet ./...
+
+      - name: Run full 13-package race detector suite
+        run: go test -v -race ./...
+
+      - name: Run memory and multi-scale antibody benchmarks
+        run: go test -bench=. -benchmem -benchtime=250ms -run=^$ ./...

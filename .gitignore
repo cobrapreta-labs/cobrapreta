@@ -1,0 +1,35 @@
+# Environment secrets and local overrides
+.env
+.env.*
+!.env.example
+
+# Compiled binaries and build outputs
+/bin/
+/dist/
+/cobrapreta
+/cobrapreta.exe
+/target-dummy
+/target-dummy.exe
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Runtime canary trap directories
+.canary_trap/
+canary_trap/
+
+# Test and coverage artifacts
+*.test
+*.out
+coverage.*
+
+# Logs and local state
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

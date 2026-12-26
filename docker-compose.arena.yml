@@ -1,0 +1,67 @@
+name: cobrapreta-arena
+
+services:
+  target-dummy:
+    build:
+      context: .
+      target: runtime-dummy
+    container_name: cobrapreta-target-dummy
+    environment:
+      DUMMY_LISTEN: ":3000"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - arena_internal
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/healthz"]
+      interval: 5s
+      timeout: 2s
+      retries: 5
+
+  cobrapreta:
+    build:
+      context: .
+      target: runtime-cobrapreta
+    container_name: cobrapreta-shield
+    depends_on:
+      target-dummy:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:9090:9090"
+    environment:
+      PROXY_LISTEN: ":8080"
+      UPSTREAM_URL: "http://target-dummy:3000"
+      # Global default is conservative "shadow" mode; Arena explicitly enables "enforce" to demonstrate active deception.
+      PROXY_MODE: "enforce"
+      STUDIO_BIND: "0.0.0.0:9090"
+      STUDIO_ALLOW_REMOTE: "true"
+      # WARNING: STUDIO_LOCAL_ARENA_NOAUTH disables auto-generated 256-bit STUDIO_TOKEN strictly for this
+      # localhost-bound Docker Arena (127.0.0.1:9090:9090). NEVER set this flag on public or non-loopback hosts.
+      STUDIO_LOCAL_ARENA_NOAUTH: "true"
+      CANARY_DIR: "/tmp/canary_trap"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-gemini-2.5-flash}"
+      OLLAMA_ENABLED: "${OLLAMA_ENABLED:-false}"
+      OLLAMA_URL: "${OLLAMA_URL:-http://host.docker.internal:11434/api/generate}"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - arena_internal
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:9090/healthz"]
+      interval: 5s
+      timeout: 2s
+      retries: 5
+
+networks:
+  arena_internal:
+    driver: bridge
